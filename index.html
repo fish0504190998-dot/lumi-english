@@ -20088,6 +20088,15 @@ function Root() {
   const [signIn, setSignIn] = useState(false);
   const [legal, setLegal] = useState(null);
   useEffect(() => saveProfiles(profiles), [profiles]);
+  useEffect(() => {
+    if (!ANALYTICS_CODE || !PROD_HOST.test(location.hostname) || document.getElementById('gc-count')) return;
+    const s = document.createElement('script');
+    s.id = 'gc-count';
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://' + ANALYTICS_CODE + '.goatcounter.com/count');
+    document.head.appendChild(s);
+  }, []);
   const create = async ({
     name,
     avatar,
@@ -20228,15 +20237,6 @@ function App({
   });
   if (PLACE_OF[tab] && PLACE_OF[tab] !== 'home') lastSub.current[PLACE_OF[tab]] = tab;
   const [courseJump, setCourseJump] = useState(null);
-  useEffect(() => {
-    if (!ANALYTICS_CODE || !PROD_HOST.test(location.hostname) || document.getElementById('gc-count')) return;
-    const s = document.createElement('script');
-    s.id = 'gc-count';
-    s.async = true;
-    s.src = 'https://gc.zgo.at/count.js';
-    s.setAttribute('data-goatcounter', 'https://' + ANALYTICS_CODE + '.goatcounter.com/count');
-    document.head.appendChild(s);
-  }, []);
   const [storyId, setStoryId] = useState(null);
   const [adding, setAdding] = useState(false);
   const [burst, setBurst] = useState(null);

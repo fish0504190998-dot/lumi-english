@@ -3649,6 +3649,7 @@ function Root(){
   const [active,setActive]=useState(()=>{ const p=loadProfiles(); return p.list.length===1&&!p.list[0].pin?p.list[0].id:null; });
   const [adding,setAdding]=useState(false); const [signIn,setSignIn]=useState(false); const [legal,setLegal]=useState(null);
   useEffect(()=>saveProfiles(profiles),[profiles]);
+  useEffect(()=>{ if(!ANALYTICS_CODE||!PROD_HOST.test(location.hostname)||document.getElementById('gc-count')) return; const s=document.createElement('script'); s.id='gc-count'; s.async=true; s.src='https://gc.zgo.at/count.js'; s.setAttribute('data-goatcounter','https://'+ANALYTICS_CODE+'.goatcounter.com/count'); document.head.appendChild(s); },[]);
   const create=async({name,avatar,goal,pin,extra,start})=>{
     const lock=pin?await makePin(pin):null;
     const first=profiles.list.length===0; const id='p'+Date.now().toString(36);
@@ -3679,7 +3680,6 @@ function App({profile, count, startAt, onSwitch, onAddProfile, onRename, onDelet
   const lastSub=useRef({learn:'courses', train:'practice', me:'progress'});
   if(PLACE_OF[tab]&&PLACE_OF[tab]!=='home') lastSub.current[PLACE_OF[tab]]=tab;
   const [courseJump,setCourseJump]=useState(null);
-  useEffect(()=>{ if(!ANALYTICS_CODE||!PROD_HOST.test(location.hostname)||document.getElementById('gc-count')) return; const s=document.createElement('script'); s.id='gc-count'; s.async=true; s.src='https://gc.zgo.at/count.js'; s.setAttribute('data-goatcounter','https://'+ANALYTICS_CODE+'.goatcounter.com/count'); document.head.appendChild(s); },[]);
   const [storyId,setStoryId]=useState(null);
   const [adding,setAdding]=useState(false);
   const [burst,setBurst]=useState(null);
