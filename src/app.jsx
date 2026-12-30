@@ -642,7 +642,7 @@ function TabHead({tab, place, name, known, showSub, setTab, onSettings}){
 /* The publishable key is meant to be public: it ships inside every Supabase web app. Access is decided by the
    row level security rules in supabase-setup.sql and supabase-community.sql, not by hiding this key. */
 const CLOUD_CFG={ url:'https://jiwsiutwvqdcafmiqxox.supabase.co', key:'sb_publishable_EfvswdyANwtEjarf0FhQrA_K6-KgDZj' };
-const ANALYTICS_CODE='';   // GoatCounter site code (the part before .goatcounter.com). Empty = no visit counting and no policy section.
+const ANALYTICS_CODE='lumienglish';   // GoatCounter site code (the part before .goatcounter.com). Empty = no visit counting and no policy section.
 const SUPPORT_EMAIL='support@lumienglish.co.il';
 const ACCESS_EMAIL='accessibility@lumienglish.co.il';
 const PRIVACY_EMAIL='privacy@lumienglish.co.il';
@@ -725,7 +725,7 @@ const LEGAL={
     ['איפה המידע נשמר','המידע נשמר בתשתית ענן מאובטחת של Supabase. כל משתמש מבודד ברמת השורה, באמצעות מנגנון ההרשאות של Supabase: רק אתם יכולים לקרוא ולשנות את ההתקדמות שלכם. סיפורים שבחרתם לפרסם כציבוריים גלויים לכל המשתמשים יחד עם שם התצוגה שבחרתם, ללא כתובת המייל.'],
     ['שיתוף עם צדדים שלישיים','איננו מוכרים את המידע שלכם, ואיננו משתפים אותו עם מפרסמים או עם צדדים שלישיים לצורכי שיווק. המידע משמש רק להפעלת השירות.'],
     ['שירותים חיצוניים','חיפוש מילה שאינה במילון המובנה נשלח לשירותי מילון ותרגום חיצוניים (dictionaryapi.dev ו־MyMemory). '+(AI_ENABLED?'השיחה החופשית עם לומי (בינה מלאכותית) שולחת את ההודעות שלכם לספק הבינה המלאכותית של האתר כדי לקבל תשובה, ואיננו שומרים אותן. השיחה פועלת לפי כללים קבועים: תרגול אנגלית בלבד, בלשון נקייה, בלי נושאים פוליטיים או נושאים שאינם מתאימים, ובלי בקשת פרטים אישיים. ':'באתר אין שיחה עם בינה מלאכותית. ')+'המיקרופון פועל רק כשלוחצים עליו, וזיהוי הדיבור מתבצע על ידי הדפדפן שלכם (בכרום ההקלטה נשלחת לשירות זיהוי הדיבור של גוגל), ואיננו שומרים אותה. קבוצות לימוד שומרות שם, דמות ונקודות בלבד.'],
-    ['ספירת כניסות','האתר משתמש ב־Cloudflare Web Analytics, שירות סטטיסטיקה ידידותי לפרטיות, כדי לספור כניסות: דפים שנצפו, מדינה, סוג דפדפן ומאיזה קישור הגיעו. השירות לא משתמש בעוגיות, לא שומר כתובת IP מלאה, לא עוקב אחרי אנשים בנפרד, ולא משמש לפרסום. הוא אינו קורא את התקדמות הלימוד שלכם.'],
+    ['ספירת כניסות','האתר משתמש ב־Cloudflare Web Analytics וב־GoatCounter, שירותי סטטיסטיקה ידידותיים לפרטיות, כדי לספור כניסות: דפים שנצפו, מדינה, סוג דפדפן ומאיזה קישור הגיעו. השירותים לא משתמשים בעוגיות, לא שומרים כתובת IP מלאה, לא עוקבים אחרי אנשים בנפרד, ולא משמשים לפרסום. הם אינם קוראים את התקדמות הלימוד שלכם.'],
     ['מחיקת חשבון ונתונים','אפשר למחוק את החשבון וכל הנתונים בכל רגע: נכנסים ללשונית "אני" ובוחרים "מחיקת החשבון שלי". המחיקה סופית. אפשר גם לבקש מחיקה במייל לכתובת privacy@lumienglish.co.il.']]},
   access:{title:'הצהרת נגישות', draft:'טיוטה: הצהרה זו נכתבה כטיוטה לגרסת הדמו ועדיין לא אושרה על ידי בעל האתר. אין לראות בה הצהרה משפטית סופית.', body:[
     ['המחויבות שלנו','אנו פועלים להנגיש את האתר לאנשים עם מוגבלויות, בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג־2013, ולתקן הישראלי ת"י 5568 המבוסס על הנחיות WCAG 2.1. היעד שלנו הוא רמת AA. האתר עדיין בתהליך שיפור, ואיננו מצהירים על עמידה מלאה בתקן.'],
